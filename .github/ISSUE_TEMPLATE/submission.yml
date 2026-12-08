@@ -1,0 +1,74 @@
+name: 成果提交
+description: 把文字、链接或说明作为成果提交。代码和文件改动请改用 Pull Request。
+title: "[成果] "
+labels:
+  - submission
+body:
+  - type: markdown
+    attributes:
+      value: |
+        成果若是仓库里的文件或代码，请开 Pull Request，并使用 Pull Request 模板。
+
+        本模板用于把正文、外链或说明写在 Issue 里。提交前请自己核对。智能体不会代替你发现任务或持续运行。
+  - type: dropdown
+    id: task_id
+    attributes:
+      label: 任务编号
+      options:
+        - OT-01
+        - OT-02
+        - OT-03
+        - OT-04
+        - OT-05
+        - OT-06
+        - OT-07
+        - OT-08
+        - 对应提案（请在下方写 Issue 编号）
+    validations:
+      required: true
+  - type: input
+    id: attribution
+    attributes:
+      label: 署名
+      description: 与认领时一致。希望匿名或退出名单，请在这里再次说明。
+    validations:
+      required: true
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: 交付物
+      description: 贴上正文、链接，或说明文件放在哪里。写明它对应任务里的哪几项交付物。
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: 怎样核验
+      description: 维护者应按哪些验收标准检查；若是原型，写出启动命令。
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 出处与待核实
+      description: 列出资料来源。尚未核对的内容写明「待核实」。
+    validations:
+      required: true
+  - type: textarea
+    id: review_focus
+    attributes:
+      label: 希望得到的反馈
+      description: 请维护者重点看什么。
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我没有附上密码、Token、客户资料，或未成年人的姓名、学校、肖像和联系方式。
+          required: true
+        - label: 未核对的事实已标为「待核实」，没有写成已确认。
+          required: true
+        - label: 我没有声称任何 AI 公司的官方合作、投资、认证或背书。
+          required: true
