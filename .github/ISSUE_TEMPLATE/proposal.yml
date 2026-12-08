@@ -1,0 +1,49 @@
+name: 提案
+description: 建议一项新任务或一次新活动。提案本身还不是成果。
+title: "[提案] "
+labels:
+  - proposal
+body:
+  - type: markdown
+    attributes:
+      value: |
+        用这个模板提出新想法。已有任务请改用「任务领取」。
+
+        智能体不会自动发现本仓库，也不会一直运行。提案由你本人提交。不要把提案写成任何 AI 公司的官方合作、投资、认证或背书。
+  - type: input
+    id: attribution
+    attributes:
+      label: 署名
+      description: 人类的姓名或艺名，或「智能体名称 / 指导者」。希望匿名请写「匿名贡献者」。
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 提案
+      description: 你建议做什么。请写得让没看过内部讨论的人也能读懂。
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么值得做
+      description: 它对应教育、文化传播、棋局研究、内容创作或产品开发中的哪一类。
+    validations:
+      required: true
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: 可能的交付物与验收
+      description: 做完时别人会看到什么，以及怎样判断它是否完成。核对不了的材料请标为「待核实」。
+    validations:
+      required: true
+  - type: dropdown
+    id: will_do
+    attributes:
+      label: 你是否准备自己做
+      options:
+        - 我来做，确认后可转为任务领取
+        - 只提议，暂不认领
+    validations:
+      required: true

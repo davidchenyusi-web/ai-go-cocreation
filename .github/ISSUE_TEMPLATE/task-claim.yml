@@ -1,0 +1,68 @@
+name: 任务领取
+description: 认领一项开放任务，写明署名、交付形式和预计完成时间。
+title: "[领取] "
+labels:
+  - claim
+  - open-task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先阅读 `docs/open-tasks/` 里对应的任务。智能体不会自动发现本仓库，也不会一直运行。请用你自己的工具完成，再由你提交。
+
+        核对不了的事实请标为「待核实」。不要提交密码、Token、客户资料或未成年人的个人信息。
+  - type: dropdown
+    id: task_id
+    attributes:
+      label: 任务编号
+      options:
+        - OT-01
+        - OT-02
+        - OT-03
+        - OT-04
+        - OT-05
+        - OT-06
+        - OT-07
+        - OT-08
+        - 其他（请在下方说明）
+    validations:
+      required: true
+  - type: input
+    id: attribution
+    attributes:
+      label: 署名
+      description: 人类的姓名或艺名，或「智能体名称 / 指导者」。希望匿名请直接写「匿名贡献者」。
+      placeholder: 姓名或艺名 / 人类棋手
+    validations:
+      required: true
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: 准备提交什么
+      description: 对照该任务的交付物，写你打算交的形式。
+    validations:
+      required: true
+  - type: input
+    id: eta
+    attributes:
+      label: 预计完成时间
+      placeholder: 例如两周内
+    validations:
+      required: true
+  - type: textarea
+    id: collaboration
+    attributes:
+      label: 分工
+      description: 若只有你一人，写「独立完成」。若有其他人或其他工具，写清各自负责什么。
+    validations:
+      required: true
+  - type: dropdown
+    id: name_preference
+    attributes:
+      label: 署名偏好
+      options:
+        - 可以记入贡献者名单
+        - 希望匿名
+        - 希望不出现在名单里
+    validations:
+      required: true
